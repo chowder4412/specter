@@ -1,0 +1,114 @@
+/*
+ * forms.css — Form element normalisation.
+ *
+ * Stripped down from the original Bootstrap 3 forms copy to only the
+ * element-level resets that components.css does not already define.
+ * All Specter-specific form styling (inputs, labels, .form-group, buttons)
+ * lives in components.css.
+ */
+
+/* ── Element normalisation ───────────────────────────────────────────────── */
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
+  appearance: button;
+}
+
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  padding: 0;
+  border: 0;
+}
+
+input {
+  line-height: normal;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  padding: 0;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+input[type="search"] {
+  box-sizing: content-box;
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea {
+  overflow: auto;
+  resize: vertical;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  line-height: inherit;
+  border: 0;
+}
+
+label {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 0.3rem;
+}
+
+/* Prevent file input from overflowing its container */
+input[type="file"] {
+  display: block;
+  max-width: 100%;
+}
+
+/* Range inputs should be full width */
+input[type="range"] {
+  display: block;
+  width: 100%;
+}
+
+/* ── Accessibility ───────────────────────────────────────────────────────── */
+
+[disabled],
+[readonly] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}

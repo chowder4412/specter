@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Specter — Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="shortcut icon" href="gui/images/logo.png" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a1a2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #e0e0e0;
+    }
+
+    .login-card {
+      background: #16213e;
+      border: 1px solid #0f3460;
+      border-radius: 8px;
+      padding: 2.5rem 3rem;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .logo-wrap img { width: 64px; height: 64px; }
+    .logo-wrap h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+      color: #e94560;
+    }
+    .logo-wrap p {
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 0.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: #aaa;
+      margin-bottom: 0.35rem;
+      margin-top: 1rem;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      background: #0f3460;
+      border: 1px solid #1a4a8a;
+      border-radius: 4px;
+      color: #e0e0e0;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="password"]:focus { border-color: #e94560; }
+
+    .btn-login {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 0.7rem;
+      background: #e94560;
+      border: none;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .btn-login:hover  { background: #c73652; }
+    .btn-login:active { background: #a02840; }
+
+    .error-msg {
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: #e94560;
+      min-height: 1.1em;
+      text-align: center;
+    }
+
+    .warning-msg {
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+      color: #f0a500;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="logo-wrap">
+      <img src="gui/images/logo.png" alt="Specter logo" />
+      <h1>Specter</h1>
+      <p>MITM Framework</p>
+    </div>
+
+    <form id="login-form" autocomplete="off" novalidate>
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password" autofocus />
+      <button type="submit" class="btn-login">Authenticate</button>
+      <p class="error-msg" id="error-msg" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn     = document.querySelector('.btn-login');
+      const errEl   = document.getElementById('error-msg');
+      const password = document.getElementById('password').value;
+
+      btn.disabled  = true;
+      btn.textContent = 'Authenticating…';
+      errEl.textContent = '';
+
+      try {
+        const res = await fetch('/auth/login', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ password }),
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          if (data.warning) {
+            const warn = document.createElement('p');
+            warn.className = 'warning-msg';
+            warn.textContent = '⚠ ' + data.warning;
+            document.querySelector('.login-card').appendChild(warn);
+            setTimeout(() => { window.location.href = '/'; }, 2000);
+          } else {
+            window.location.href = '/';
+          }
+        } else {
+          errEl.textContent = data.error || 'Login failed.';
+          document.getElementById('password').value = '';
+          document.getElementById('password').focus();
+        }
+      } catch (err) {
+        errEl.textContent = 'Network error — is the server running?';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Authenticate';
+      }
+    });
+  </script>
+</body>
+</html>

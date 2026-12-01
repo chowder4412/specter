@@ -1,0 +1,30 @@
+[
+   {
+      "ID": "1",
+      "Name": "ARP Cache Poisoning",
+      "Class": "arpPoison",
+      "Options": [
+         {
+            "type": "poisonAll",
+            "gateway": "",
+            "arprate": "15"
+         },
+         {
+            "type": "poisonHost",
+            "target": "",
+            "gateway": "",
+            "arprate": "15"
+         },
+         {
+            "type": "rearpNetwork",
+            "gateway": ""
+         }
+      ]
+   },
+   {
+      "ID": "2",
+      "Name": "WPAD Hijacking",
+      "Class": "wpadHijacking",
+      "Options": "None"
+   }
+]

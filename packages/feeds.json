@@ -1,0 +1,48 @@
+[
+   {
+     "id": "1001",
+     "title": "Port Proxy",
+     "cmdKey": "rawPacket.portProxy",
+     "type": "object",
+     "required": ["PROXY_PORT", "FEED_PORT"],
+     "properties": {
+       "PROXY_PORT": { "type": "string", "title": "Proxy Port" },
+       "FEED_PORT":  { "type": "string", "title": "Feed Port"  }
+     }
+   },
+   {
+     "id": "1002",
+     "title": "SSLStrip",
+     "cmdKey": "sslstrip.proxy",
+     "type": "object",
+     "required": ["PROXY_PORT"],
+     "properties": {
+       "PROXY_PORT": { "type": "string", "title": "Port", "default": "10000" }
+     }
+   },
+   {
+     "id": "1003",
+     "title": "HTTP Credential Harvester",
+     "cmdKey": "harvester.httpHarvester",
+     "type": "object",
+     "required": ["FEED"],
+     "properties": {
+       "FEED": { "type": "string", "title": "Log File Path", "default": "packages/sslstrip.log" }
+     }
+   },
+   {
+     "id": "1004",
+     "title": "Session Token Harvester",
+     "cmdKey": "harvester.tokenHarvester",
+     "type": "object",
+     "required": ["PROXY_PORT"],
+     "properties": {
+       "PROXY_PORT": {
+         "type": "string",
+         "title": "Proxy Port",
+         "default": "10001",
+         "description": "Separate mitmdump instance for token/cookie interception. Requires an iptables rule redirecting HTTPS traffic to this port."
+       }
+     }
+   }
+]

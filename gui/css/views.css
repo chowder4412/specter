@@ -1,0 +1,11 @@
+/*
+ * views.css — Feed pane and main content view styles.
+ *
+ * The original Subterfuge views.css used `position: absolute` on #lootfeed
+ * with a negative top offset, which broke the CSS Grid layout introduced in
+ * components.css.  All feed/pane layout is now handled by components.css and
+ * the grid defined there.
+ *
+ * This file is kept in the stylesheet load order as a placeholder so the
+ * <link> tag in index.htm remains valid.
+ */

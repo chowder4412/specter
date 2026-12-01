@@ -1,0 +1,10 @@
+/*
+ * sidebar.css — Sidebar and navigation component styles.
+ *
+ * The original Subterfuge sidebar.css contained only stale jQuery-era class
+ * names (.feedtitle, .feedformbox) that are no longer used by any template.
+ * All current sidebar styles live in components.css.
+ *
+ * This file is kept in the stylesheet load order as a placeholder so the
+ * <link> tag in index.htm remains valid; it intentionally contains no rules.
+ */

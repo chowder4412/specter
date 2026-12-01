@@ -1,0 +1,64 @@
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+*.so
+
+# ── Virtual environments ────────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Database ────────────────────────────────────────────────────────────────────
+attack.db
+*.db-shm
+*.db-wal
+
+# ── Secrets / credentials ───────────────────────────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# ── Logs ────────────────────────────────────────────────────────────────────────
+logs/
+*.log
+packages/sslstrip.log
+packages/harvester.log
+
+# ── Node / frontend build ───────────────────────────────────────────────────────
+gui/node_modules/
+gui/bundle.js
+gui/bundle.js.map
+gui/build/react.js
+gui/build/react-dom.js
+
+# ── Test / coverage artefacts ───────────────────────────────────────────────────
+.coverage
+.pytest_cache/
+htmlcov/
+
+# ── Editor / OS detritus ────────────────────────────────────────────────────────
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*.bak
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── Compiled Python 2 leftovers ─────────────────────────────────────────────────
+lib/*.pyc
+packages/sslstrip/*.pyc
+packages/arpmitm/*.py~

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Specter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Specter — MITM Framework" />
+  <link rel="shortcut icon" href="gui/images/logo.png" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="gui/css/fonts.css" />
+  <link rel="stylesheet" href="gui/css/style.css" />
+  <link rel="stylesheet" href="gui/css/sidebar.css" />
+  <link rel="stylesheet" href="gui/css/views.css" />
+  <link rel="stylesheet" href="gui/css/forms.css" />
+  <link rel="stylesheet" href="gui/css/components.css" />
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <nav id="sidebar" aria-label="Main navigation">
+    <div class="sidebar-logo">
+      <img src="gui/images/logo.png" alt="Specter" width="56" height="56" />
+    </div>
+    <ul class="sidebar-nav" role="list">
+      <li>
+        <button class="sidebar-btn" id="nav-settings" aria-label="Settings">
+          <span class="icon-cog" aria-hidden="true"></span>
+          <span class="sidebar-label">Settings</span>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-btn" id="nav-jobs" aria-label="Jobs" aria-expanded="false">
+          <span class="icon-box-add" aria-hidden="true"></span>
+          <span class="sidebar-label">Jobs</span>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-btn" id="nav-notifications" aria-label="Notifications">
+          <span class="icon-bars" aria-hidden="true"></span>
+          <span class="sidebar-label">Alerts</span>
+        </button>
+      </li>
+      <li>
+        <button class="sidebar-btn" id="nav-logout" aria-label="Log out">
+          <span class="icon-exit" aria-hidden="true"></span>
+          <span class="sidebar-label">Logout</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Jobs slide-out panel -->
+  <aside id="jobs-panel" class="slide-panel" aria-label="Jobs panel" hidden>
+    <div class="panel-tabs" role="tablist" aria-label="Job categories">
+      <button class="panel-tab panel-tab-active" role="tab"
+              aria-selected="true" id="tab-active" aria-controls="pane-active">Active</button>
+      <button class="panel-tab" role="tab"
+              aria-selected="false" id="tab-feeds" aria-controls="pane-feeds">Feeds</button>
+      <button class="panel-tab" role="tab"
+              aria-selected="false" id="tab-vectors" aria-controls="pane-vectors">Vectors</button>
+    </div>
+    <div class="panel-panes">
+      <div id="pane-active"  role="tabpanel" aria-labelledby="tab-active"><div id="ajobs"></div></div>
+      <div id="pane-feeds"   role="tabpanel" aria-labelledby="tab-feeds"   hidden><div id="fjobs"></div></div>
+      <div id="pane-vectors" role="tabpanel" aria-labelledby="tab-vectors" hidden><div id="vjobs"></div></div>
+    </div>
+  </aside>
+
+  <!-- Top bar -->
+  <header id="topbar" role="banner">
+    <div class="topbar-title">
+      <span class="app-title">Specter</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-start" class="btn-attack btn-start-attack" aria-label="Start attack">
+        <span class="icon-play3" aria-hidden="true"></span> Start
+      </button>
+      <button id="btn-stop" class="btn-attack btn-stop-attack" aria-label="Stop attack" hidden>
+        <span class="icon-stop2" aria-hidden="true"></span> Stop
+      </button>
+      <button id="btn-export" class="btn-secondary" aria-label="Export loot">
+        <span class="icon-download" aria-hidden="true"></span> Export
+      </button>
+      <img id="attack-loader" class="attack-loader" src="gui/images/loader.gif"
+           alt="Attack running" hidden />
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main id="main-content" role="main">
+
+    <!-- Feed selector tabs -->
+    <nav class="feed-tabs" role="tablist" aria-label="Data feeds">
+      <span class="feed-tabs-label" aria-hidden="true">Feeds &rsaquo;</span>
+      <button class="feed-tab feed-tab-active" role="tab" aria-selected="true"
+              id="feed-tab-hosts" aria-controls="hostsfeed" data-feed="hostsfeed">
+        Hosts
+      </button>
+      <button class="feed-tab" role="tab" aria-selected="false"
+              id="feed-tab-loot" aria-controls="lootfeed" data-feed="lootfeed">
+        Loot <span id="loot-badge-inner" aria-live="polite"></span>
+      </button>
+      <button class="feed-tab" role="tab" aria-selected="false"
+              id="feed-tab-netintel" aria-controls="netintel-pane" data-feed="netintel-pane">
+        Defense Intel
+      </button>
+    </nav>
+
+    <!-- Feed panes -->
+    <div id="feed-panes">
+      <div id="hostsfeed"     role="tabpanel" aria-labelledby="feed-tab-hosts"></div>
+      <div id="lootfeed"      role="tabpanel" aria-labelledby="feed-tab-loot"     hidden></div>
+      <div id="netintel-pane" role="tabpanel" aria-labelledby="feed-tab-netintel" hidden>
+        <div id="netdefense-panel"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- React bundle -->
+  <script src="gui/bundle.js"></script>
+
+  <!-- UI behaviour (tabs, sidebar toggle, attack start/stop, export) -->
+  <script src="gui/js/ui.js"></script>
+
+</body>
+</html>
